@@ -81,4 +81,30 @@ ${categoryItems.map(createMenuItem).join('')}
   
 menuList.innerHTML = html;
 }
+// Category filter: show only the items of the clicked category
+const categoryButtons = document.querySelectorAll('.menu-categories .btn');
+categoryButtons.forEach(button => {
+  
+button.addEventListener('click', () => {
+    
+const selected = button.dataset.category;
+    
+// Highlight the clicked button, remove highlight from the others
+    
+categoryButtons.forEach(b => b.classList.remove('btn--primary'));
+    
+button.classList.add('btn--primary');
+    
+// "all" shows every item, otherwise only the matching category
+    
+const items = selected === 'all'
+      
+? MENU_ITEMS
+      
+: MENU_ITEMS.filter(item => item.category === selected);
+    
+renderMenu(items);
+  
+});
+});
 renderMenu(MENU_ITEMS);
