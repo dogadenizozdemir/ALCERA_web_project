@@ -3,11 +3,11 @@ services:
     image: postgres:16
     container_name: alcera-db
     environment:
-      POSTGRES_USER: ${DB_USER}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
-      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER:-alcera}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-alcera_dev_password}
+      POSTGRES_DB: ${DB_NAME:-alcera}
     ports:
-      - "${DB_PORT}:5432"
+      - "${DB_PORT:-5433}:5432"
     volumes:
       - alcera_data:/var/lib/postgresql/data
       - ./server/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
