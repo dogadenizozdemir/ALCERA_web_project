@@ -30,3 +30,30 @@
 /* Light outline button for dark backgrounds */
 .btn--light { border-color: var(--cream); color: var(--cream); }
 .btn--light:hover { background: var(--cream); border-color: var(--cream); color: var(--green); }
+
+/* Small gold label above headings */
+.eyebrow { color: var(--gold); letter-spacing: 3px; text-transform: uppercase; font-size: 0.8rem; margin-bottom: 8px; }
+
+/* Intro: photo on the left, brand story on the right */
+.intro__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.intro__image { position: relative; isolation: isolate; }
+.intro__image img { width: 100%; height: 520px; object-fit: cover; border-radius: var(--radius); }
+/* Thin gold frame slightly behind the photo */
+.intro__image::before { content: ''; position: absolute; inset: 16px -16px -16px 16px; border: 1px solid var(--gold); border-radius: var(--radius); z-index: -1; }
+.intro__text h2 { margin-bottom: 20px; }
+.intro__text p { margin-bottom: 16px; }
+.intro__text .btn { margin-top: 12px; }
+
+/* Featured dishes */
+.dish-card img { height: 260px; }
+.card__category { color: var(--gold); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; }
+.dish-card h3 { margin: 4px 0 8px; }
+.dish-card p { font-size: 0.95rem; }
+.dish-card .card__price { margin-top: 12px; font-size: 1.1rem; }
+.featured__footer { text-align: center; margin-top: 48px; }
+
+/* Tablet and phone */
+@media (max-width: 900px) {
+  .intro__grid { grid-template-columns: 1fr; gap: 48px; }
+  .intro__image img { height: 360px; }
+}
