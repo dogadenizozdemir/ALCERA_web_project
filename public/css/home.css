@@ -1,3 +1,4 @@
+
 /* Home page styles */
 
 /* Hero: the large first section with the background photo */
@@ -56,4 +57,35 @@
 @media (max-width: 900px) {
   .intro__grid { grid-template-columns: 1fr; gap: 48px; }
   .intro__image img { height: 360px; }
+}
+
+/* The Experience: three features on the green section */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.feature { text-align: center; padding: 40px 28px; border: 1px solid rgba(180, 154, 106, 0.35); border-radius: var(--radius); }
+.feature .feature__number { opacity: 1; font-family: var(--font-head); color: var(--gold); font-size: 2rem; margin-bottom: 8px; }
+.feature h3 { margin-bottom: 12px; }
+.feature p { opacity: 0.85; font-size: 0.95rem; }
+
+/* Promotions preview */
+.promo-card { padding: 40px 32px; text-align: center; }
+.promo-card__tag { display: inline-block; margin-bottom: 16px; padding: 4px 12px; border: 1px solid var(--gold); border-radius: var(--radius); color: var(--gold); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; }
+.promo-card h3 { margin-bottom: 12px; }
+.promo-card__valid { margin-top: 16px; font-size: 0.8rem; opacity: 0.7; }
+
+/* Gallery preview: one large photo and four small ones */
+.gallery-preview { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 240px 240px; gap: 16px; }
+.gallery-preview__item { overflow: hidden; border-radius: var(--radius); }
+.gallery-preview__item:first-child { grid-row: span 2; }
+.gallery-preview__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+.gallery-preview__item:hover img { transform: scale(1.04); }
+
+/* Reservation call to action */
+.cta { text-align: center; }
+.cta h2 { margin-bottom: 16px; }
+.cta p { max-width: 560px; margin: 0 auto 32px; opacity: 0.9; }
+
+@media (max-width: 900px) {
+  .features { grid-template-columns: 1fr; }
+  .gallery-preview { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 160px 160px; }
+  .gallery-preview__item:first-child { grid-column: span 2; grid-row: span 1; }
 }
