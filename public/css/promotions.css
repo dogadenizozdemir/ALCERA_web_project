@@ -1,0 +1,43 @@
+
+/* Promotions page styles */
+
+/* Banner photo */
+.promotions-hero { background-image: url('../images/promotions-hero.jpg'); }
+
+/* Intro text, centered */
+.promo-intro { max-width: 720px; text-align: center; }
+.promo-intro h2 { margin-bottom: 20px; }
+
+/* Offer cards: three columns */
+.offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+.offer {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--white);
+  border: var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.offer:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+/* Photo on top of each card, cropped to the same height */
+.offer__image { width: 100%; height: 240px; object-fit: cover; }
+
+/* Text part of the card; flex column so the date stays at the bottom */
+.offer__body { flex: 1; display: flex; flex-direction: column; padding: 36px 32px 32px; }
+
+.offer__tag { align-self: center; margin-bottom: 18px; padding: 4px 12px; border: 1px solid var(--gold); border-radius: var(--radius); color: var(--gold); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; }
+.offer h3 { margin-bottom: 14px; font-size: 1.8rem; }
+.offer__text { margin-bottom: 24px; }
+
+/* margin-top: auto pushes the date to the bottom, so all cards line up */
+.offer__valid { margin-top: auto; padding-top: 16px; border-top: var(--border); font-size: 0.8rem; letter-spacing: 1px; opacity: 0.75; }
+
+/* Mobile */
+@media (max-width: 900px) {
+  .offers { grid-template-columns: 1fr; }
+}
