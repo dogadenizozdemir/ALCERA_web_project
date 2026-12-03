@@ -1,0 +1,113 @@
+/* Contact page styles (shared styles are in style.css) */
+/* Two equal columns: information + map on the left, form on the right */
+.contact {
+  
+display: grid;
+  
+grid-template-columns: 1fr 1fr;
+  
+gap: 48px;
+  
+align-items: start;
+}
+/* Four small blocks of information in a 2 x 2 grid */
+.contact__details {
+  
+display: grid;
+  
+grid-template-columns: 1fr 1fr;
+  
+gap: 28px 24px;
+  
+padding: 32px;
+  
+background: var(--green);
+  
+color: var(--cream);
+  
+border-radius: var(--radius);
+}
+.contact__details h4 {
+  
+color: var(--gold);
+  
+font-family: var(--font-body);
+  
+font-size: 0.75rem;
+  
+font-weight: 500;
+  
+letter-spacing: 2px;
+  
+text-transform: uppercase;
+  
+margin-bottom: 6px;
+}
+.contact__details p {
+  
+font-size: 0.95rem;
+  
+font-weight: 300;
+}
+.contact__details a:hover {
+  
+color: var(--gold);
+}
+/* The map keeps a fixed height and a thin gold border */
+.contact__map {
+  
+margin-top: 24px;
+  
+height: 320px;
+  
+border: var(--border);
+  
+border-radius: var(--radius);
+  
+overflow: hidden;
+  
+background: var(--cream);
+}
+.contact__map iframe {
+  
+width: 100%;
+  
+height: 100%;
+  
+border: 0;
+}
+.contact__form {
+  
+padding: 40px;
+  
+background: var(--white);
+  
+border: var(--border);
+  
+border-radius: var(--radius);
+}
+.contact__form h2 {
+  
+font-size: 2rem;
+  
+margin-bottom: 24px;
+}
+.contact__submit {
+  
+width: 100%;
+  
+margin-top: 8px;
+}
+/* Tablet and phone: one column */
+@media (max-width: 900px) {
+  
+.contact { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 600px) {
+  
+.contact__details { grid-template-columns: 1fr; padding: 24px; }
+  
+.contact__form { padding: 24px; }
+  
+.contact__map { height: 260px; }
+}
