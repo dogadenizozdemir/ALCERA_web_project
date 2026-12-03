@@ -1,0 +1,100 @@
+/* Reservation page styles (shared styles are in style.css) */
+/* Two columns: information on the left, form on the right */
+.reservation {
+  
+display: grid;
+  
+grid-template-columns: 1fr 2fr;
+  
+gap: 48px;
+  
+align-items: start;
+}
+.reservation__info {
+  
+padding: 40px 32px;
+  
+background: var(--green);
+  
+color: var(--cream);
+  
+border-radius: var(--radius);
+}
+.reservation__info h2 {
+  
+color: var(--cream);
+  
+font-size: 2rem;
+  
+margin-bottom: 24px;
+}
+.reservation__info h4 {
+  
+color: var(--gold);
+  
+font-family: var(--font-body);
+  
+font-size: 0.75rem;
+  
+font-weight: 500;
+  
+letter-spacing: 2px;
+  
+text-transform: uppercase;
+  
+margin-top: 20px;
+}
+.reservation__info p {
+  
+font-size: 0.9rem;
+  
+font-weight: 300;
+}
+.reservation__form {
+  
+padding: 40px;
+  
+background: var(--white);
+  
+border: var(--border);
+  
+border-radius: var(--radius);
+}
+/* Fields side by side */
+.form-row {
+  
+display: grid;
+  
+grid-template-columns: 1fr 1fr;
+  
+gap: 20px;
+}
+.form-row--three {
+  
+grid-template-columns: 1fr 1fr 1fr;
+}
+.optional {
+  
+font-weight: 300;
+  
+font-size: 0.8rem;
+  
+opacity: 0.7;
+}
+.reservation__submit {
+  
+width: 100%;
+  
+margin-top: 8px;
+}
+/* Tablet and phone: one column */
+@media (max-width: 900px) {
+  
+.reservation { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 600px) {
+  
+.form-row, .form-row--three { grid-template-columns: 1fr; gap: 0; }
+  
+.reservation__form { padding: 24px; }
+}
