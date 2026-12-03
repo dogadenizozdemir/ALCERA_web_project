@@ -1,26 +1,48 @@
 require('dotenv').config();
 const express = require('express');
 const path = require('path');
+const session = require('express-session');
 const menuRoutes = require('./routes/menu');
 const promotionsRoutes = require('./routes/promotions');
 const reservationsRoutes = require('./routes/reservations');
 const messagesRoutes = require('./routes/messages');
-
+const adminRoutes = require('./routes/admin');
 const app = express();
 const PORT = process.env.PORT || 3000;
-
 app.use(express.json());
+app.use(
+  
+session({
+    
+secret: process.env.SESSION_SECRET || 'alcera_dev_session_secret',
+    
+resave: false,
+    
+saveUninitialized: false,
+    
+cookie: {
+      
+httpOnly: true,
+      
+sameSite: 'lax',
+      
+maxAge: 1000 * 60 * 60 * 2, // 2 hours
+    
+},
+  
+})
+);
 app.use(express.static(path.join(__dirname, '..', 'public')));
-
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok' });
+  
+res.json({ status: 'ok' });
 });
-
 app.use('/api/menu', menuRoutes);
 app.use('/api/promotions', promotionsRoutes);
 app.use('/api/reservations', reservationsRoutes);
 app.use('/api/messages', messagesRoutes);
-
+app.use('/api/admin', adminRoutes);
 app.listen(PORT, () => {
-  console.log(`ALCERA server running at http://localhost:${PORT}`);
+  
+console.log(`ALCERA server running at http://localhost:${PORT}`);
 });
