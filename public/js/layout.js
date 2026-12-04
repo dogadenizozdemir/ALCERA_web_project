@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <div>
             <h4>Contact</h4>
-            <p>Address goes here<br>+90 (000) 000 00 00<br>info@alcera.com</p>
+            <p>Cevdet Paşa Caddesi No: 12, Bebek, Beşiktaş, İstanbul<br>+90 212 555 01 23<br>info@alcera.com</p>
           </div>
           <div>
             <h4>Pages</h4>
