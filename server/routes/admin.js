@@ -1,6 +1,7 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const pool = require('../db');
+const requireAdmin = require('../middleware/requireAdmin');
 const router = express.Router();
 // POST /api/admin/login
 router.post('/login', async (req, res) => {
@@ -63,4 +64,21 @@ res.status(500).json({ error: 'Could not log in' });
   
 }
 });
+// POST /api/admin/logout
+router.post('/logout', (req, res) => {
+  req.session.destroy((err) => {
+    if (err) {
+      console.error(err);
+      return res.status(500).json({ error: 'Could not log out' });
+    }
+    res.clearCookie('connect.sid');
+    res.json({ message: 'Logged out' });
+  });
+});
+
+// GET /api/admin/me  (who is logged in?)
+router.get('/me', requireAdmin, (req, res) => {
+  res.json({ username: req.session.username });
+});
+
 module.exports = router;
