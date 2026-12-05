@@ -7,6 +7,7 @@ const promotionsRoutes = require('./routes/promotions');
 const reservationsRoutes = require('./routes/reservations');
 const messagesRoutes = require('./routes/messages');
 const adminRoutes = require('./routes/admin');
+const protectAdminPages = require('./middleware/protectAdminPages');
 const app = express();
 const PORT = process.env.PORT || 3000;
 app.use(express.json());
@@ -32,6 +33,7 @@ maxAge: 1000 * 60 * 60 * 2, // 2 hours
   
 })
 );
+app.use('/admin', protectAdminPages);
 app.use(express.static(path.join(__dirname, '..', 'public')));
 app.get('/api/health', (req, res) => {
   
