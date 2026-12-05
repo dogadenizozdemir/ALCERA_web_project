@@ -1,0 +1,256 @@
+/* Admin panel styles (used by every page in public/admin/) */
+/* ---------- Login page ---------- */
+.login-page {
+  
+min-height: 100vh;
+  
+display: flex;
+  
+align-items: center;
+  
+justify-content: center;
+  
+padding: 20px;
+  
+background: var(--green);
+}
+.login-card {
+  
+width: 100%;
+  
+max-width: 420px;
+  
+padding: 48px 40px;
+  
+background: var(--ivory);
+  
+border-top: 4px solid var(--gold);
+  
+border-radius: var(--radius);
+  
+box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+.login-card__logo {
+  
+font-family: var(--font-head);
+  
+font-size: 2.4rem;
+  
+letter-spacing: 6px;
+  
+text-align: center;
+  
+color: var(--green);
+}
+.login-card .eyebrow {
+  
+text-align: center;
+  
+margin-bottom: 28px;
+}
+.login-card .btn {
+  
+width: 100%;
+  
+margin-top: 8px;
+}
+.login-card__back {
+  
+display: block;
+  
+margin-top: 20px;
+  
+text-align: center;
+  
+font-size: 0.85rem;
+  
+color: var(--gold);
+}
+/* ---------- Panel layout: sidebar + content ---------- */
+.admin {
+  
+display: grid;
+  
+grid-template-columns: 240px 1fr;
+  
+min-height: 100vh;
+}
+.sidebar {
+  
+display: flex;
+  
+flex-direction: column;
+  
+padding: 32px 0;
+  
+background: var(--green);
+  
+color: var(--cream);
+}
+.sidebar__logo {
+  
+padding: 0 28px;
+  
+font-family: var(--font-head);
+  
+font-size: 1.8rem;
+  
+letter-spacing: 4px;
+  
+color: var(--cream);
+}
+.sidebar__label {
+  
+padding: 0 28px;
+  
+margin-bottom: 28px;
+  
+font-size: 0.7rem;
+  
+letter-spacing: 3px;
+  
+text-transform: uppercase;
+  
+color: var(--gold);
+}
+.sidebar__nav {
+  
+list-style: none;
+  
+flex: 1;
+}
+.sidebar__nav a {
+  
+display: block;
+  
+padding: 12px 28px;
+  
+font-size: 0.9rem;
+  
+border-left: 3px solid transparent;
+  
+transition: 0.2s;
+}
+.sidebar__nav a:hover,
+.sidebar__nav a.active {
+  
+background: rgba(233, 224, 206, 0.08);
+  
+border-left-color: var(--gold);
+  
+color: var(--gold);
+}
+.sidebar__footer {
+  
+padding: 0 28px;
+  
+font-size: 0.85rem;
+}
+.sidebar__footer .btn {
+  
+width: 100%;
+  
+margin-top: 10px;
+  
+padding: 10px;
+}
+.admin__content {
+  
+padding: 40px 48px;
+}
+.admin__header {
+  
+margin-bottom: 32px;
+  
+padding-bottom: 20px;
+  
+border-bottom: var(--border);
+}
+/* ---------- Overview cards ---------- */
+.stats {
+  
+display: grid;
+  
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  
+gap: 20px;
+}
+.stat {
+  
+display: block;
+  
+padding: 24px;
+  
+background: var(--white);
+  
+border: var(--border);
+  
+border-radius: var(--radius);
+  
+transition: border-color 0.3s;
+}
+.stat:hover {
+  
+border-color: var(--gold);
+}
+.stat__number {
+  
+font-family: var(--font-head);
+  
+font-size: 2.8rem;
+  
+line-height: 1;
+  
+color: var(--green);
+}
+.stat__label {
+  
+margin-top: 8px;
+  
+font-size: 0.8rem;
+  
+letter-spacing: 1px;
+  
+text-transform: uppercase;
+}
+/* ---------- Phones and small tablets ---------- */
+@media (max-width: 800px) {
+  
+.admin {
+    
+grid-template-columns: 1fr;
+  
+}
+  
+.sidebar {
+    
+padding: 20px 0;
+  
+}
+  
+.sidebar__nav {
+    
+display: flex;
+    
+flex-wrap: wrap;
+    
+margin-bottom: 16px;
+  
+}
+  
+.sidebar__nav a {
+    
+padding: 8px 16px;
+    
+border-left: none;
+    
+border-bottom: 2px solid transparent;
+  
+}
+  
+.admin__content {
+    
+padding: 24px 20px;
+  
+}
+}
