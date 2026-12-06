@@ -180,8 +180,30 @@
   
 </main>
   
+<!-- Lightbox: hidden until a photo is clicked -->
+  
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer">
+    
+<button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
+    
+<button class="lightbox__arrow lightbox__arrow--prev" id="lightbox-prev" type="button" aria-label="Previous photo">&#8249;</button>
+    
+<figure class="lightbox__figure">
+      
+<img id="lightbox-image" src="" alt="">
+      
+<figcaption id="lightbox-caption"></figcaption>
+    
+</figure>
+    
+<button class="lightbox__arrow lightbox__arrow--next" id="lightbox-next" type="button" aria-label="Next photo">&#8250;</button>
+  
+</div>
+  
 <footer id="site-footer"></footer>
   
 <script src="js/layout.js"></script>
+  
+<script src="js/gallery.js"></script>
 </body>
 </html>
