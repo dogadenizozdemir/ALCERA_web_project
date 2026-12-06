@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8">
+  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+<title>Reservations | ALCÉRA Admin</title>
+  
+<link rel="stylesheet" href="../css/style.css">
+  
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  
+<div class="admin">
+    
+<!-- Sidebar: the same on every admin page -->
+    
+<aside class="sidebar">
+      
+<p class="sidebar__logo">ALCÉRA</p>
+      
+<p class="sidebar__label">Admin Panel</p>
+      
+<ul class="sidebar__nav">
+        
+<li><a href="index.html">Overview</a></li>
+        
+<li><a href="reservations.html">Reservations</a></li>
+        
+<li><a href="menu.html">Menu</a></li>
+        
+<li><a href="promotions.html">Promotions</a></li>
+        
+<li><a href="messages.html">Messages</a></li>
+      
+</ul>
+      
+<div class="sidebar__footer">
+        
+<p>Signed in as <strong id="admin-name">...</strong></p>
+        
+<button type="button" id="logout-button" class="btn">Log Out</button>
+      
+</div>
+    
+</aside>
+    
+<!-- Page content -->
+    
+<main class="admin__content">
+      
+<div class="admin__header">
+        
+<p class="eyebrow">Reservations</p>
+        
+<h1>Table Requests</h1>
+        
+<p>Approve or reject the reservation requests from the website.</p>
+      
+</div>
+      
+<!-- Success or error message appears here -->
+      
+<div id="page-message"></div>
+      
+<!-- Filter buttons: show only one status -->
+      
+<div class="filters">
+        
+<button type="button" class="btn btn--primary" data-status="all">All</button>
+        
+<button type="button" class="btn" data-status="pending">Pending</button>
+        
+<button type="button" class="btn" data-status="approved">Approved</button>
+        
+<button type="button" class="btn" data-status="rejected">Rejected</button>
+      
+</div>
+      
+<div class="table-wrap">
+        
+<table class="admin-table">
+          
+<thead>
+            
+<tr>
+              
+<th>Date</th>
+              
+<th>Time</th>
+              
+<th>Guest</th>
+              
+<th>People</th>
+              
+<th>Special requests</th>
+              
+<th>Status</th>
+              
+<th>Actions</th>
+            
+</tr>
+          
+</thead>
+          
+<tbody id="reservations-body">
+            
+<tr><td colspan="7" class="admin-table__empty">Loading reservations...</td></tr>
+          
+</tbody>
+        
+</table>
+      
+</div>
+    
+</main>
+  
+</div>
+  
+<script src="admin.js"></script>
+  
+<script src="reservations.js"></script>
+</body>
+</html>

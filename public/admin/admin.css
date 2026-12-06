@@ -156,6 +156,8 @@ padding: 10px;
 }
 .admin__content {
   
+min-width: 0; /* lets wide tables scroll inside the page instead of stretching it */
+  
 padding: 40px 48px;
 }
 .admin__header {
@@ -212,6 +214,130 @@ font-size: 0.8rem;
 letter-spacing: 1px;
   
 text-transform: uppercase;
+}
+/* ---------- Filter buttons ---------- */
+.filters {
+  
+display: flex;
+  
+flex-wrap: wrap;
+  
+gap: 10px;
+  
+margin-bottom: 24px;
+}
+.filters .btn {
+  
+padding: 8px 20px;
+}
+/* ---------- Tables (reservations, menu, messages) ---------- */
+.table-wrap {
+  
+overflow-x: auto; /* on small screens the table scrolls sideways */
+  
+background: var(--white);
+  
+border: var(--border);
+  
+border-radius: var(--radius);
+}
+.admin-table {
+  
+width: 100%;
+  
+border-collapse: collapse;
+  
+font-size: 0.9rem;
+}
+.admin-table th,
+.admin-table td {
+  
+padding: 14px 16px;
+  
+text-align: left;
+  
+vertical-align: top;
+  
+border-bottom: var(--border);
+}
+.admin-table th {
+  
+white-space: nowrap;
+  
+font-size: 0.75rem;
+  
+font-weight: 600;
+  
+letter-spacing: 1px;
+  
+text-transform: uppercase;
+  
+color: var(--green);
+  
+background: var(--cream);
+}
+.admin-table tr:last-child td {
+  
+border-bottom: none;
+}
+.admin-table .nowrap {
+  
+white-space: nowrap;
+}
+.admin-table small {
+  
+display: block;
+  
+opacity: 0.75;
+}
+.admin-table__empty {
+  
+text-align: center;
+  
+padding: 32px;
+  
+opacity: 0.75;
+}
+/* ---------- Status labels ---------- */
+.badge {
+  
+display: inline-block;
+  
+padding: 3px 10px;
+  
+border-radius: 20px;
+  
+font-size: 0.75rem;
+  
+font-weight: 600;
+  
+text-transform: capitalize;
+}
+.badge--pending { background: #F3E9D2; color: #8A6D2F; }
+.badge--approved { background: #DFEEE4; color: var(--green); }
+.badge--rejected { background: #F6DCDA; color: var(--error); }
+/* ---------- Small action buttons inside tables ---------- */
+.btn--small {
+  
+padding: 6px 12px;
+  
+font-size: 0.7rem;
+  
+margin: 2px 4px 2px 0;
+}
+.btn--danger {
+  
+border-color: var(--error);
+  
+color: var(--error);
+}
+.btn--danger:hover {
+  
+background: var(--error);
+  
+border-color: var(--error);
+  
+color: var(--white);
 }
 /* ---------- Phones and small tablets ---------- */
 @media (max-width: 800px) {
