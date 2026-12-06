@@ -7,6 +7,7 @@ const promotionsRoutes = require('./routes/promotions');
 const reservationsRoutes = require('./routes/reservations');
 const messagesRoutes = require('./routes/messages');
 const adminRoutes = require('./routes/admin');
+const adminReservationsRoutes = require('./routes/adminReservations');
 const protectAdminPages = require('./middleware/protectAdminPages');
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -43,6 +44,7 @@ app.use('/api/menu', menuRoutes);
 app.use('/api/promotions', promotionsRoutes);
 app.use('/api/reservations', reservationsRoutes);
 app.use('/api/messages', messagesRoutes);
+app.use('/api/admin/reservations', adminReservationsRoutes);
 app.use('/api/admin', adminRoutes);
 app.listen(PORT, () => {
   
