@@ -1,5 +1,6 @@
-// Gallery lightbox: click a photo to open it large,
-// use the arrow keys (or buttons) to move, Esc to close.
+
+// Gallery page: category filter buttons and a lightbox.
+// Click a photo to open it large, use the arrow keys (or buttons) to move, Esc to close.
 
 document.addEventListener('DOMContentLoaded', function () {
   const items = Array.from(document.querySelectorAll('.gallery-item'));
@@ -51,6 +52,24 @@ document.addEventListener('DOMContentLoaded', function () {
   // Clicking the dark background (not the photo) also closes it
   lightbox.addEventListener('click', function (event) {
     if (event.target === lightbox) closeLightbox();
+  });
+
+  // Filter buttons: show only the photos of the chosen category
+  const filterButtons = document.querySelectorAll('.filter-btn');
+
+  filterButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      const filter = button.dataset.filter; // e.g. "garden" or "all"
+
+      // Move the gold "active" style to the clicked button
+      filterButtons.forEach(function (b) { b.classList.remove('active'); });
+      button.classList.add('active');
+
+      // Hide every photo whose category does not match
+      items.forEach(function (item) {
+        item.hidden = filter !== 'all' && item.dataset.category !== filter;
+      });
+    });
   });
 
   // Keyboard: arrows to move, Esc to close

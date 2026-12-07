@@ -4,6 +4,24 @@
 /* Banner photo */
 .gallery-hero { background-image: url('../images/gallery/garden-2.jpg'); }
 
+/* Filter buttons: thin outlines, the active one is filled gold */
+.gallery-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 48px; }
+.filter-btn {
+  padding: 8px 20px;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--brown);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.filter-btn:hover { background: rgba(180, 154, 106, 0.12); }
+.filter-btn.active { background: var(--gold); color: var(--white); }
+
 /* Photo grid: 4 columns (16 photos = 4 full rows) */
 .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 
