@@ -339,6 +339,84 @@ border-color: var(--error);
   
 color: var(--white);
 }
+/* ---------- Header with a button on the right ---------- */
+.admin__header--row {
+  
+display: flex;
+  
+flex-wrap: wrap;
+  
+align-items: flex-end;
+  
+justify-content: space-between;
+  
+gap: 16px;
+}
+/* ---------- Add / edit form ---------- */
+.panel-form {
+  
+margin-bottom: 32px;
+  
+padding: 28px;
+  
+background: var(--white);
+  
+border: var(--border);
+  
+border-top: 3px solid var(--gold);
+  
+border-radius: var(--radius);
+}
+.panel-form h2 {
+  
+margin-bottom: 20px;
+  
+font-size: 1.8rem;
+}
+.panel-form__row {
+  
+display: grid;
+  
+grid-template-columns: 2fr 1fr 1fr;
+  
+gap: 16px;
+}
+.panel-form__buttons {
+  
+display: flex;
+  
+gap: 12px;
+  
+margin-top: 20px;
+}
+.optional {
+  
+font-weight: 400;
+  
+opacity: 0.7;
+}
+.checkbox {
+  
+display: flex;
+  
+align-items: center;
+  
+gap: 10px;
+  
+font-size: 0.9rem;
+  
+cursor: pointer;
+}
+.checkbox input {
+  
+width: 18px;
+  
+height: 18px;
+  
+accent-color: var(--green);
+}
+.badge--available { background: #DFEEE4; color: var(--green); }
+.badge--sold-out { background: #EDE7DC; color: var(--brown); }
 /* ---------- Phones and small tablets ---------- */
 @media (max-width: 800px) {
   
@@ -377,6 +455,14 @@ border-bottom: 2px solid transparent;
 .admin__content {
     
 padding: 24px 20px;
+  
+}
+  
+.panel-form__row {
+    
+grid-template-columns: 1fr;
+    
+gap: 0;
   
 }
 }
