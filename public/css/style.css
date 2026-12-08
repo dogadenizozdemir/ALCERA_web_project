@@ -110,3 +110,6 @@ h3 { font-size: 1.6rem; }
 .page-hero__content { position: relative; max-width: 720px; }
 .page-hero h1 { color: var(--cream); font-weight: 500; }
 .page-hero__subtitle { font-family: var(--font-head); font-style: italic; font-size: clamp(1.3rem, 2.5vw, 1.8rem); margin-top: 8px; }
+
+/* Soften all photos slightly for a more natural, film-like look */
+img { filter: saturate(0.9) contrast(0.96); }
