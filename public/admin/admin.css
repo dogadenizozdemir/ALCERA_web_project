@@ -417,6 +417,80 @@ accent-color: var(--green);
 }
 .badge--available { background: #DFEEE4; color: var(--green); }
 .badge--sold-out { background: #EDE7DC; color: var(--brown); }
+/* ---------- Two-column form row (promotions) ---------- */
+.panel-form__row--two {
+  
+grid-template-columns: 2fr 1fr;
+}
+.badge--active { background: #DFEEE4; color: var(--green); }
+.badge--expired { background: #EDE7DC; color: var(--brown); }
+/* ---------- Messages page ---------- */
+.search {
+  
+max-width: 420px;
+}
+.message-count {
+  
+margin-bottom: 16px;
+  
+font-size: 0.85rem;
+  
+opacity: 0.8;
+}
+.message-list {
+  
+display: grid;
+  
+gap: 16px;
+}
+.message {
+  
+padding: 24px;
+  
+background: var(--white);
+  
+border: var(--border);
+  
+border-left: 3px solid var(--gold);
+  
+border-radius: var(--radius);
+}
+.message__top {
+  
+display: flex;
+  
+flex-wrap: wrap;
+  
+justify-content: space-between;
+  
+gap: 8px;
+  
+margin-bottom: 10px;
+}
+.message__subject {
+  
+font-size: 1.5rem;
+}
+.message__date {
+  
+font-size: 0.8rem;
+  
+opacity: 0.75;
+}
+.message__from {
+  
+margin-bottom: 12px;
+  
+font-size: 0.85rem;
+}
+.message__from a {
+  
+color: var(--gold);
+}
+.message__content {
+  
+white-space: pre-line; /* keeps the line breaks the guest typed */
+}
 /* ---------- Phones and small tablets ---------- */
 @media (max-width: 800px) {
   

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8">
+  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+<title>Messages | ALCÉRA Admin</title>
+  
+<link rel="stylesheet" href="../css/style.css">
+  
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  
+<div class="admin">
+    
+<!-- Sidebar: the same on every admin page -->
+    
+<aside class="sidebar">
+      
+<p class="sidebar__logo">ALCÉRA</p>
+      
+<p class="sidebar__label">Admin Panel</p>
+      
+<ul class="sidebar__nav">
+        
+<li><a href="index.html">Overview</a></li>
+        
+<li><a href="reservations.html">Reservations</a></li>
+        
+<li><a href="menu.html">Menu</a></li>
+        
+<li><a href="promotions.html">Promotions</a></li>
+        
+<li><a href="messages.html">Messages</a></li>
+      
+</ul>
+      
+<div class="sidebar__footer">
+        
+<p>Signed in as <strong id="admin-name">...</strong></p>
+        
+<button type="button" id="logout-button" class="btn">Log Out</button>
+      
+</div>
+    
+</aside>
+    
+<!-- Page content -->
+    
+<main class="admin__content">
+      
+<div class="admin__header">
+        
+<p class="eyebrow">Messages</p>
+        
+<h1>Guest Messages</h1>
+        
+<p>Messages sent from the Contact page, newest first.</p>
+      
+</div>
+      
+<!-- Search box: shows only the messages that contain the typed text -->
+      
+<div class="form-group search">
+        
+<label for="search">Search</label>
+        
+<input type="search" id="search" placeholder="Name, email or subject">
+      
+</div>
+      
+<p id="message-count" class="message-count"></p>
+      
+<!-- Messages are added here by messages.js -->
+      
+<div id="message-list" class="message-list">
+        
+<p class="admin-table__empty">Loading messages...</p>
+      
+</div>
+    
+</main>
+  
+</div>
+  
+<script src="admin.js"></script>
+  
+<script src="messages.js"></script>
+</body>
+</html>
