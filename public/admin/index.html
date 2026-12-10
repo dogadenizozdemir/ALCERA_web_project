@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8">
+  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+<title>Dashboard | ALCÉRA Admin</title>
+  
+<link rel="stylesheet" href="../css/style.css">
+  
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  
+<div class="admin">
+    
+<!-- Sidebar: the same on every admin page -->
+    
+<aside class="sidebar">
+      
+<p class="sidebar__logo">ALCÉRA</p>
+      
+<p class="sidebar__label">Admin Panel</p>
+      
+<ul class="sidebar__nav">
+        
+<li><a href="index.html">Overview</a></li>
+        
+<li><a href="reservations.html">Reservations</a></li>
+        
+<li><a href="menu.html">Menu</a></li>
+        
+<li><a href="promotions.html">Promotions</a></li>
+        
+<li><a href="messages.html">Messages</a></li>
+      
+</ul>
+      
+<div class="sidebar__footer">
+        
+<p>Signed in as <strong id="admin-name">...</strong></p>
+        
+<button type="button" id="logout-button" class="btn">Log Out</button>
+      
+</div>
+    
+</aside>
+    
+<!-- Page content -->
+    
+<main class="admin__content">
+      
+<div class="admin__header">
+        
+<p class="eyebrow">Dashboard</p>
+        
+<h1>Welcome back</h1>
+        
+<p>A quick look at what is happening at ALCÉRA.</p>
+      
+</div>
+      
+<div class="stats">
+        
+<a href="reservations.html" class="stat">
+          
+<p class="stat__number" id="count-reservations">–</p>
+          
+<p class="stat__label">Pending reservations</p>
+        
+</a>
+        
+<a href="messages.html" class="stat">
+          
+<p class="stat__number" id="count-messages">–</p>
+          
+<p class="stat__label">Messages</p>
+        
+</a>
+        
+<a href="menu.html" class="stat">
+          
+<p class="stat__number" id="count-menu">–</p>
+          
+<p class="stat__label">Menu items</p>
+        
+</a>
+        
+<a href="promotions.html" class="stat">
+          
+<p class="stat__number" id="count-promotions">–</p>
+          
+<p class="stat__label">Promotions</p>
+        
+</a>
+      
+</div>
+    
+</main>
+  
+</div>
+  
+<script src="admin.js"></script>
+  
+<script src="overview.js"></script>
+</body>
+</html>

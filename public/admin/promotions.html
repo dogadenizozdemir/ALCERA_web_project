@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8">
+  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+<title>Promotions | ALCÉRA Admin</title>
+  
+<link rel="stylesheet" href="../css/style.css">
+  
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  
+<div class="admin">
+    
+<!-- Sidebar: the same on every admin page -->
+    
+<aside class="sidebar">
+      
+<p class="sidebar__logo">ALCÉRA</p>
+      
+<p class="sidebar__label">Admin Panel</p>
+      
+<ul class="sidebar__nav">
+        
+<li><a href="index.html">Overview</a></li>
+        
+<li><a href="reservations.html">Reservations</a></li>
+        
+<li><a href="menu.html">Menu</a></li>
+        
+<li><a href="promotions.html">Promotions</a></li>
+        
+<li><a href="messages.html">Messages</a></li>
+      
+</ul>
+      
+<div class="sidebar__footer">
+        
+<p>Signed in as <strong id="admin-name">...</strong></p>
+        
+<button type="button" id="logout-button" class="btn">Log Out</button>
+      
+</div>
+    
+</aside>
+    
+<!-- Page content -->
+    
+<main class="admin__content">
+      
+<div class="admin__header admin__header--row">
+        
+<div>
+          
+<p class="eyebrow">Promotions</p>
+          
+<h1>Student Offers</h1>
+          
+<p>Add, change or remove the offers shown on the Promotions page.</p>
+        
+</div>
+        
+<button type="button" id="add-button" class="btn btn--primary">+ Add Promotion</button>
+      
+</div>
+      
+<!-- Success or error message appears here -->
+      
+<div id="page-message"></div>
+      
+<!-- Add / edit form: hidden until "Add Promotion" or "Edit" is clicked -->
+      
+<form id="promotion-form" class="panel-form" novalidate hidden>
+        
+<h2 id="form-title">Add a New Promotion</h2>
+        
+<div class="panel-form__row panel-form__row--two">
+          
+<div class="form-group">
+            
+<label for="title">Title</label>
+            
+<input type="text" id="title" name="title" placeholder="e.g. Student Lunch Menu">
+            
+<span class="error-text"></span>
+          
+</div>
+          
+<div class="form-group">
+            
+<label for="valid_until">Valid until <span class="optional">(optional)</span></label>
+            
+<input type="date" id="valid_until" name="valid_until">
+            
+<span class="error-text"></span>
+          
+</div>
+        
+</div>
+        
+<div class="form-group">
+          
+<label for="description">Description</label>
+          
+<textarea id="description" name="description" rows="3" placeholder="What does the offer include?"></textarea>
+          
+<span class="error-text"></span>
+        
+</div>
+        
+<div class="form-group">
+          
+<label for="image_url">Image path <span class="optional">(optional)</span></label>
+          
+<input type="text" id="image_url" name="image_url" placeholder="e.g. images/promo-lunch.jpg">
+          
+<span class="error-text"></span>
+        
+</div>
+        
+<div class="panel-form__buttons">
+          
+<button type="submit" class="btn btn--primary">Save</button>
+          
+<button type="button" id="cancel-button" class="btn">Cancel</button>
+        
+</div>
+      
+</form>
+      
+<div class="table-wrap">
+        
+<table class="admin-table">
+          
+<thead>
+            
+<tr>
+              
+<th>Promotion</th>
+              
+<th>Valid until</th>
+              
+<th>Status</th>
+              
+<th>Actions</th>
+            
+</tr>
+          
+</thead>
+          
+<tbody id="promotions-body">
+            
+<tr><td colspan="4" class="admin-table__empty">Loading promotions...</td></tr>
+          
+</tbody>
+        
+</table>
+      
+</div>
+    
+</main>
+  
+</div>
+  
+<script src="admin.js"></script>
+  
+<script src="promotions.js"></script>
+</body>
+</html>

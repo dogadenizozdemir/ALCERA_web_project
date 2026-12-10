@@ -1,0 +1,542 @@
+/* Admin panel styles (used by every page in public/admin/) */
+/* ---------- Login page ---------- */
+.login-page {
+  
+min-height: 100vh;
+  
+display: flex;
+  
+align-items: center;
+  
+justify-content: center;
+  
+padding: 20px;
+  
+background: var(--green);
+}
+.login-card {
+  
+width: 100%;
+  
+max-width: 420px;
+  
+padding: 48px 40px;
+  
+background: var(--ivory);
+  
+border-top: 4px solid var(--gold);
+  
+border-radius: var(--radius);
+  
+box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+.login-card__logo {
+  
+font-family: var(--font-head);
+  
+font-size: 2.4rem;
+  
+letter-spacing: 6px;
+  
+text-align: center;
+  
+color: var(--green);
+}
+.login-card .eyebrow {
+  
+text-align: center;
+  
+margin-bottom: 28px;
+}
+.login-card .btn {
+  
+width: 100%;
+  
+margin-top: 8px;
+}
+.login-card__back {
+  
+display: block;
+  
+margin-top: 20px;
+  
+text-align: center;
+  
+font-size: 0.85rem;
+  
+color: var(--gold);
+}
+/* ---------- Panel layout: sidebar + content ---------- */
+.admin {
+  
+display: grid;
+  
+grid-template-columns: 240px 1fr;
+  
+min-height: 100vh;
+}
+.sidebar {
+  
+display: flex;
+  
+flex-direction: column;
+  
+padding: 32px 0;
+  
+background: var(--green);
+  
+color: var(--cream);
+}
+.sidebar__logo {
+  
+padding: 0 28px;
+  
+font-family: var(--font-head);
+  
+font-size: 1.8rem;
+  
+letter-spacing: 4px;
+  
+color: var(--cream);
+}
+.sidebar__label {
+  
+padding: 0 28px;
+  
+margin-bottom: 28px;
+  
+font-size: 0.7rem;
+  
+letter-spacing: 3px;
+  
+text-transform: uppercase;
+  
+color: var(--gold);
+}
+.sidebar__nav {
+  
+list-style: none;
+  
+flex: 1;
+}
+.sidebar__nav a {
+  
+display: block;
+  
+padding: 12px 28px;
+  
+font-size: 0.9rem;
+  
+border-left: 3px solid transparent;
+  
+transition: 0.2s;
+}
+.sidebar__nav a:hover,
+.sidebar__nav a.active {
+  
+background: rgba(233, 224, 206, 0.08);
+  
+border-left-color: var(--gold);
+  
+color: var(--gold);
+}
+.sidebar__footer {
+  
+padding: 0 28px;
+  
+font-size: 0.85rem;
+}
+.sidebar__footer .btn {
+  
+width: 100%;
+  
+margin-top: 10px;
+  
+padding: 10px;
+}
+.admin__content {
+  
+min-width: 0; /* lets wide tables scroll inside the page instead of stretching it */
+  
+padding: 40px 48px;
+}
+.admin__header {
+  
+margin-bottom: 32px;
+  
+padding-bottom: 20px;
+  
+border-bottom: var(--border);
+}
+/* ---------- Overview cards ---------- */
+.stats {
+  
+display: grid;
+  
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  
+gap: 20px;
+}
+.stat {
+  
+display: block;
+  
+padding: 24px;
+  
+background: var(--white);
+  
+border: var(--border);
+  
+border-radius: var(--radius);
+  
+transition: border-color 0.3s;
+}
+.stat:hover {
+  
+border-color: var(--gold);
+}
+.stat__number {
+  
+font-family: var(--font-head);
+  
+font-size: 2.8rem;
+  
+line-height: 1;
+  
+color: var(--green);
+}
+.stat__label {
+  
+margin-top: 8px;
+  
+font-size: 0.8rem;
+  
+letter-spacing: 1px;
+  
+text-transform: uppercase;
+}
+/* ---------- Filter buttons ---------- */
+.filters {
+  
+display: flex;
+  
+flex-wrap: wrap;
+  
+gap: 10px;
+  
+margin-bottom: 24px;
+}
+.filters .btn {
+  
+padding: 8px 20px;
+}
+/* ---------- Tables (reservations, menu, messages) ---------- */
+.table-wrap {
+  
+overflow-x: auto; /* on small screens the table scrolls sideways */
+  
+background: var(--white);
+  
+border: var(--border);
+  
+border-radius: var(--radius);
+}
+.admin-table {
+  
+width: 100%;
+  
+border-collapse: collapse;
+  
+font-size: 0.9rem;
+}
+.admin-table th,
+.admin-table td {
+  
+padding: 14px 16px;
+  
+text-align: left;
+  
+vertical-align: top;
+  
+border-bottom: var(--border);
+}
+.admin-table th {
+  
+white-space: nowrap;
+  
+font-size: 0.75rem;
+  
+font-weight: 600;
+  
+letter-spacing: 1px;
+  
+text-transform: uppercase;
+  
+color: var(--green);
+  
+background: var(--cream);
+}
+.admin-table tr:last-child td {
+  
+border-bottom: none;
+}
+.admin-table .nowrap {
+  
+white-space: nowrap;
+}
+.admin-table small {
+  
+display: block;
+  
+opacity: 0.75;
+}
+.admin-table__empty {
+  
+text-align: center;
+  
+padding: 32px;
+  
+opacity: 0.75;
+}
+/* ---------- Status labels ---------- */
+.badge {
+  
+display: inline-block;
+  
+padding: 3px 10px;
+  
+border-radius: 20px;
+  
+font-size: 0.75rem;
+  
+font-weight: 600;
+  
+text-transform: capitalize;
+}
+.badge--pending { background: #F3E9D2; color: #8A6D2F; }
+.badge--approved { background: #DFEEE4; color: var(--green); }
+.badge--rejected { background: #F6DCDA; color: var(--error); }
+/* ---------- Small action buttons inside tables ---------- */
+.btn--small {
+  
+padding: 6px 12px;
+  
+font-size: 0.7rem;
+  
+margin: 2px 4px 2px 0;
+}
+.btn--danger {
+  
+border-color: var(--error);
+  
+color: var(--error);
+}
+.btn--danger:hover {
+  
+background: var(--error);
+  
+border-color: var(--error);
+  
+color: var(--white);
+}
+/* ---------- Header with a button on the right ---------- */
+.admin__header--row {
+  
+display: flex;
+  
+flex-wrap: wrap;
+  
+align-items: flex-end;
+  
+justify-content: space-between;
+  
+gap: 16px;
+}
+/* ---------- Add / edit form ---------- */
+.panel-form {
+  
+margin-bottom: 32px;
+  
+padding: 28px;
+  
+background: var(--white);
+  
+border: var(--border);
+  
+border-top: 3px solid var(--gold);
+  
+border-radius: var(--radius);
+}
+.panel-form h2 {
+  
+margin-bottom: 20px;
+  
+font-size: 1.8rem;
+}
+.panel-form__row {
+  
+display: grid;
+  
+grid-template-columns: 2fr 1fr 1fr;
+  
+gap: 16px;
+}
+.panel-form__buttons {
+  
+display: flex;
+  
+gap: 12px;
+  
+margin-top: 20px;
+}
+.optional {
+  
+font-weight: 400;
+  
+opacity: 0.7;
+}
+.checkbox {
+  
+display: flex;
+  
+align-items: center;
+  
+gap: 10px;
+  
+font-size: 0.9rem;
+  
+cursor: pointer;
+}
+.checkbox input {
+  
+width: 18px;
+  
+height: 18px;
+  
+accent-color: var(--green);
+}
+.badge--available { background: #DFEEE4; color: var(--green); }
+.badge--sold-out { background: #EDE7DC; color: var(--brown); }
+/* ---------- Two-column form row (promotions) ---------- */
+.panel-form__row--two {
+  
+grid-template-columns: 2fr 1fr;
+}
+.badge--active { background: #DFEEE4; color: var(--green); }
+.badge--expired { background: #EDE7DC; color: var(--brown); }
+/* ---------- Messages page ---------- */
+.search {
+  
+max-width: 420px;
+}
+.message-count {
+  
+margin-bottom: 16px;
+  
+font-size: 0.85rem;
+  
+opacity: 0.8;
+}
+.message-list {
+  
+display: grid;
+  
+gap: 16px;
+}
+.message {
+  
+padding: 24px;
+  
+background: var(--white);
+  
+border: var(--border);
+  
+border-left: 3px solid var(--gold);
+  
+border-radius: var(--radius);
+}
+.message__top {
+  
+display: flex;
+  
+flex-wrap: wrap;
+  
+justify-content: space-between;
+  
+gap: 8px;
+  
+margin-bottom: 10px;
+}
+.message__subject {
+  
+font-size: 1.5rem;
+}
+.message__date {
+  
+font-size: 0.8rem;
+  
+opacity: 0.75;
+}
+.message__from {
+  
+margin-bottom: 12px;
+  
+font-size: 0.85rem;
+}
+.message__from a {
+  
+color: var(--gold);
+}
+.message__content {
+  
+white-space: pre-line; /* keeps the line breaks the guest typed */
+}
+/* ---------- Phones and small tablets ---------- */
+@media (max-width: 800px) {
+  
+.admin {
+    
+grid-template-columns: 1fr;
+  
+}
+  
+.sidebar {
+    
+padding: 20px 0;
+  
+}
+  
+.sidebar__nav {
+    
+display: flex;
+    
+flex-wrap: wrap;
+    
+margin-bottom: 16px;
+  
+}
+  
+.sidebar__nav a {
+    
+padding: 8px 16px;
+    
+border-left: none;
+    
+border-bottom: 2px solid transparent;
+  
+}
+  
+.admin__content {
+    
+padding: 24px 20px;
+  
+}
+  
+.panel-form__row {
+    
+grid-template-columns: 1fr;
+    
+gap: 0;
+  
+}
+}
