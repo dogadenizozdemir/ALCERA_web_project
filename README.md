@@ -50,10 +50,12 @@ ALCERA_web_project/
    git clone https://github.com/dogadenizozdemir/ALCERA_web_project.git
    cd ALCERA_web_project
    ```
-2. Install the packages:
+2. Install the packages and create your `.env` file from the example (Windows: `copy .env.example .env`):
    ```
    npm install
+   cp .env.example .env
    ```
+   Then open `.env` and write your own `DB_PASSWORD` and `SESSION_SECRET` (any password and any long random text).
 3. Start the database (the first time, this also creates the tables and sample data):
    ```
    docker compose up -d
@@ -67,7 +69,7 @@ ALCERA_web_project/
 **Admin panel:** http://localhost:3000/admin/login.html
 Username: `admin` Password: `alcera123`
 
-A `.env` file is **not required**: the project uses the same default values as `.env.example`. To change a setting (for example the port), copy `.env.example` to `.env` and edit it (Windows: `copy .env.example .env`, macOS/Linux: `cp .env.example .env`).
+The `.env` file keeps the passwords and the session secret. It is in `.gitignore`, so it is never uploaded to GitHub. `.env.example` only shows which settings are needed, without real values. The server and the database do not start without a `.env` file.
 
 The database runs on port **5433** (not 5432), so it does not clash with another PostgreSQL on your computer.
 
