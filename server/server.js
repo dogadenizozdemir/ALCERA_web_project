@@ -1,4 +1,9 @@
 require('dotenv').config();
+
+if (!process.env.SESSION_SECRET || !process.env.DB_PASSWORD) {
+  console.error("Missing settings: copy .env.example to .env and fill in DB_PASSWORD and SESSION_SECRET.");
+  process.exit(1);
+}
 const express = require('express');
 const path = require('path');
 const session = require('express-session');
@@ -19,7 +24,7 @@ app.use(
   
 session({
     
-secret: process.env.SESSION_SECRET || 'alcera_dev_session_secret',
+secret: process.env.SESSION_SECRET,
     
 resave: false,
     

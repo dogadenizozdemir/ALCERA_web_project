@@ -4,7 +4,7 @@ services:
     container_name: alcera-db
     environment:
       POSTGRES_USER: ${DB_USER:-alcera}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-alcera_dev_password}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Please create a .env file from .env.example}
       POSTGRES_DB: ${DB_NAME:-alcera}
     ports:
       - "${DB_PORT:-5433}:5432"
