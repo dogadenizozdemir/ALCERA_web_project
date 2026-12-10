@@ -57,7 +57,7 @@ formMessage.className = `alert alert--${type}`;
   
 formMessage.textContent = text;
 }
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   
 // Stop the browser from reloading the page
   
@@ -85,11 +85,49 @@ return;
   
 }
   
-// For now we only show a message. On Dec 9 the data will be sent
+// Send the data to the server (Aleyna's API: POST /api/messages)
   
-// to the backend with fetch('/api/messages', { method: 'POST', ... }).
+const submitButton = form.querySelector('button[type="submit"]');
   
+submitButton.disabled = true; // stops double clicks while sending
+  
+try {
+    
+const response = await fetch('/api/messages', {
+      
+method: 'POST',
+      
+headers: { 'Content-Type': 'application/json' },
+      
+body: JSON.stringify(data)
+    
+});
+    
+if (response.ok) {
+      
 showMessage(`Thank you, ${data.customer_name}! Your message has been received. We will get back to you soon.`, 'success');
-  
+      
 form.reset();
+    
+} else {
+      
+// The server checked the data and found a problem (400): show its message
+      
+const result = await response.json();
+      
+showMessage(result.error || 'Something went wrong. Please check the form.', 'error');
+    
+}
+  
+} catch (error) {
+    
+// The server could not be reached
+    
+showMessage('Sorry, your message could not be sent. Please try again later.', 'error');
+  
+} finally {
+    
+submitButton.disabled = false;
+  
+}
 });
