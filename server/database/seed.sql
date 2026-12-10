@@ -41,7 +41,7 @@ INSERT INTO menu_items (name, description, category, price, image_url, is_availa
 ('Fresh Mint Lemonade', 'House-made lemonade with fresh mint.', 'drinks', 110.00, NULL, TRUE);
 
 INSERT INTO promotions (title, description, image_url, valid_until) VALUES
-('Student Lunch Set', 'Any main course with a drink at a special price for university students (valid student ID required).', NULL, '2027-06-30'),
+('Student Lunch Set', '15% off any main course with a drink for university students (valid student ID required).', NULL, '2027-06-30'),
 ('Study Break Coffee', '20% off all coffees on weekdays between 14:00 and 17:00 for students.', NULL, '2027-06-30'),
 ('Winter Garden Evenings', 'A complimentary dessert with every dinner reservation for two.', NULL, '2027-02-28');
 
