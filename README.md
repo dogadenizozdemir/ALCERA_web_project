@@ -1,5 +1,7 @@
 # ALCÉRA
 
+**GitHub repository:** https://github.com/dogadenizozdemir/ALCERA_web_project
+
 **Luxury Within Reach.** A website for ALCÉRA, a café & restaurant with a romantic garden, built as the final project for Web Programming 2026.
 
 Visitors can browse the menu, see student promotions and the gallery, book a table and send a message. The restaurant team uses a protected admin panel to approve reservations, read messages and manage the menu and promotions.
