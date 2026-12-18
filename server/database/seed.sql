@@ -1,6 +1,6 @@
 -- ALCERA sample data
 
--- Admin account (username: admin, password: alcera123)
+-- Admin account (username: admin). The password is not written here; it is stored only as a bcrypt hash.
 INSERT INTO admins (username, password_hash) VALUES
 ('admin', '$2b$10$2pYQFK7MYH7HI/o94FtmgeWhvYCxiBC3pV/N6fY/TWXwobTXixaEK');
 
